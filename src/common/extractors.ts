@@ -27,10 +27,10 @@ export function extractTvmazeFromUrl(url: string): { id: string } | null {
 }
 
 /** PSA: extract mediaType and slug from a PSA URL.
- *  Any `psa.<tld>` host is accepted because the site moves TLD often; which
+ *  Any `psarips.<tld>` host is accepted because the site moves TLD often; which
  *  domains actually run the script is controlled by the content script matches. */
 export function extractPsaFromUrl(url: string): { mediaType: "movie" | "show"; slug: string } | null {
-  const match = url.match(/^https?:\/\/(?:www\.)?psa\.[a-z]+\/(movie|tv-show)\/([^/?#]+)/i);
+  const match = url.match(/^https?:\/\/(?:www\.)?psarips\.[a-z]+\/(movie|tv-show)\/([^/?#]+)/i);
   if (!match) return null;
   return {
     mediaType: match[1] === "movie" ? "movie" : "show",

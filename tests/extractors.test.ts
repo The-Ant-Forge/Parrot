@@ -97,21 +97,21 @@ describe("extractTvmazeFromUrl", () => {
 
 describe("extractPsaFromUrl", () => {
   it("extracts movie slug", () => {
-    expect(extractPsaFromUrl("https://psa.wf/movie/some-title-2024/")).toEqual({
+    expect(extractPsaFromUrl("https://psarips.is/movie/some-title-2024/")).toEqual({
       mediaType: "movie",
       slug: "some-title-2024",
     });
   });
 
   it("extracts TV show slug", () => {
-    expect(extractPsaFromUrl("https://psa.wf/tv-show/another-show/")).toEqual({
+    expect(extractPsaFromUrl("https://psarips.is/tv-show/another-show/")).toEqual({
       mediaType: "show",
       slug: "another-show",
     });
   });
 
   it("handles URL without trailing slash", () => {
-    expect(extractPsaFromUrl("https://psa.wf/movie/the-title")).toEqual({
+    expect(extractPsaFromUrl("https://psarips.is/movie/the-title")).toEqual({
       mediaType: "movie",
       slug: "the-title",
     });
@@ -121,27 +121,25 @@ describe("extractPsaFromUrl", () => {
     expect(extractPsaFromUrl("https://other.site/movie/something")).toBeNull();
   });
 
-  it("extracts from the psa.rip domain", () => {
-    expect(extractPsaFromUrl("https://psa.rip/movie/some-title-2024/")).toEqual({
-      mediaType: "movie",
-      slug: "some-title-2024",
-    });
-  });
-
-  it("extracts from a future psa.<tld> domain", () => {
-    expect(extractPsaFromUrl("https://psa.xyz/tv-show/another-show/")).toEqual({
+  it("extracts from a future psarips.<tld> domain", () => {
+    expect(extractPsaFromUrl("https://psarips.xyz/tv-show/another-show/")).toEqual({
       mediaType: "show",
       slug: "another-show",
     });
   });
 
-  it("returns null when psa appears only in a non-PSA host", () => {
-    expect(extractPsaFromUrl("https://notpsa.rip/movie/something")).toBeNull();
-    expect(extractPsaFromUrl("https://example.com/psa.rip/movie/something")).toBeNull();
+  it("no longer matches the retired psa.<tld> domains", () => {
+    expect(extractPsaFromUrl("https://psa.rip/movie/something")).toBeNull();
+    expect(extractPsaFromUrl("https://psa.wf/movie/something")).toBeNull();
+  });
+
+  it("returns null when psarips appears only in a non-PSA host", () => {
+    expect(extractPsaFromUrl("https://notpsarips.is/movie/something")).toBeNull();
+    expect(extractPsaFromUrl("https://example.com/psarips.is/movie/something")).toBeNull();
   });
 
   it("returns null for PSA page URL", () => {
-    expect(extractPsaFromUrl("https://psa.wf/about")).toBeNull();
+    expect(extractPsaFromUrl("https://psarips.is/about")).toBeNull();
   });
 });
 
